@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { @apply bg-ink text-paper font-sans antialiased; font-feature-settings: 'ss01', 'cv11'; }
+::selection { background: #FF6542; color: #09090B; }
+:focus-visible { outline: 2px solid #9678FF; outline-offset: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: #26262E; } ::-webkit-scrollbar-track { background: #09090B; }
+
+@layer components {
+  .label { @apply font-mono text-[11px] uppercase tracking-[0.18em] text-mute; }
+  .h-display { @apply font-display font-bold leading-[0.92] tracking-tightest; }
+  .hairline { @apply border-line; }
+  .btn { @apply inline-flex items-center justify-center gap-2 border px-5 py-3 font-mono text-[12px] uppercase tracking-[0.16em] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply border-ember bg-ember text-ink hover:bg-paper hover:border-paper; }
+  .btn-ghost { @apply border-line text-paper hover:border-paper; }
+  .btn-sm { @apply px-3 py-2 text-[11px]; }
+  .btn-danger { @apply border-ember/50 text-ember hover:bg-ember hover:text-ink; }
+  .input { @apply w-full border border-line bg-ink2 px-4 py-3 text-sm text-paper placeholder:text-mute/60 transition-colors focus:border-violet focus:outline-none; }
+  .container-x { @apply mx-auto w-full max-w-[1320px] px-5 md:px-8; }
+}
+
+/* Film grain + drifting aurora, kept subtle */
+.grain::after { content: ''; position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.grid-lines { background-image: linear-gradient(to right, #ffffff08 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+.stroke-text { -webkit-text-stroke: 1px #F4F1EC; color: transparent; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
