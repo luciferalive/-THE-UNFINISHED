@@ -18,7 +18,7 @@ A platform where people publish unfinished, abandoned or struggling projects, an
 | --- | --- |
 | Database schema, RLS, workflow functions, storage policies | **Written and tested** on PostgreSQL (`npm run test:db`, 62 assertions: privacy, authorization, transfers, rate limits). Storage policies were only applied against a stub schema, not a real Supabase project. |
 | Validation and utility logic | **Unit-tested** (`npm run test:unit`, 7 tests). |
-| Next.js app (UI, pages, workflows) | **Written, NOT built or run.** It was developed in an environment without package-install access, so `npm install`, `next build`, the type-check and browser testing have **not** been performed. Static checks only: every file parses, every import resolves to a real export. Expect to fix some type errors and visual details on first build. |
+| Next.js app (UI, pages, workflows) | **Type-checks and builds in GitHub Actions** (`tsc --noEmit` and `next build`, all 16 routes compile). **Not yet run in a browser**: no visual, responsive or end-to-end testing has been done, so layout bugs and runtime errors are still possible. |
 | Supabase connection | Not exercised against a live project. |
 
 Nothing in the UI is hard-coded demo data: every list, count and statistic is read from the database. With no Supabase configured the app shows an explicit setup notice and empty states.
@@ -91,7 +91,7 @@ Ownership transfer is a two-step, database-enforced process: `owner_decide_trans
 Palette: `#09090B` background, `#111114` secondary, `#17171C` cards, `#F4F1EC` text, `#96949C` muted, accents ember `#FF6542`, violet `#9678FF`, mint `#73D6A3`. Space Grotesk headings, Inter body. Hairline borders, square corners, generative thumbnails (unique per project when no cover exists), grain and drifting-aurora background, `prefers-reduced-motion` respected.
 
 ## Known gaps
-- App not built or browser-tested (see status above).
+- App not browser-tested or exercised against a live Supabase project (see status above).
 - Pages fetch client-side, so there is no server-side rendering of project data (weaker SEO).
 - Rate limiting is per-user in the database; there is no IP-level limiting (use Vercel/Supabase edge protections).
 - No email notifications (in-app only), no moderation or report tools, no ownership verification (the platform records declarations, it does not verify them).
